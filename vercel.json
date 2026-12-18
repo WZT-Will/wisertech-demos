@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "rewrites": [
+    { "source": "/:path((?!_shared/).*)", "has": [{ "type": "host", "value": "contabilidade.wisertech.com.br" }], "destination": "/contabilidade/:path" },
+    { "source": "/:path((?!_shared/).*)", "has": [{ "type": "host", "value": "advocacia.wisertech.com.br" }], "destination": "/advocacia/:path" },
+    { "source": "/:path((?!_shared/).*)", "has": [{ "type": "host", "value": "clinica.wisertech.com.br" }], "destination": "/clinica/:path" },
+    { "source": "/:path((?!_shared/).*)", "has": [{ "type": "host", "value": "odonto.wisertech.com.br" }], "destination": "/odonto/:path" },
+    { "source": "/:path((?!_shared/).*)", "has": [{ "type": "host", "value": "servicos.wisertech.com.br" }], "destination": "/servicos/:path" },
+    { "source": "/:path((?!_shared/).*)", "has": [{ "type": "host", "value": "comercio.wisertech.com.br" }], "destination": "/comercio/:path" },
+    { "source": "/", "destination": "/demos/" },
+    { "source": "/:path((?!_shared|demos|contabilidade|advocacia|clinica|odonto|servicos|comercio).*)", "destination": "/demos/:path" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}
