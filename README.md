@@ -20,6 +20,11 @@ Site estático (HTML + CSS + JS, sem build), publicado na Vercel num único proj
 - `_shared/demo.js` e `_shared/demo.css` são o motor comum: monta o site do negócio, a ferramenta do nicho,
   agendamento ou catálogo, o assistente de atendimento e o **Painel do dono** (feed, KPIs, cálculo de retorno e o que está incluído).
 - Cada pasta de nicho tem só `index.html` (casca) e `config.js` (marca, textos, serviços, regras da ferramenta, respostas do chat, dados do painel).
+- `_shared/proposta.js` é o **Consultor WiserTech**: um chat que conversa com o *dono* do negócio (botão
+  "Montar proposta" na barra do topo), entende perfil, dores, volume e tíquete, e monta uma proposta guiada
+  com diagnóstico, módulos recomendados em duas fases, retorno estimado e próximos passos. Dá para enviar
+  à WiserTech pelo WhatsApp, copiar o resumo ou salvar em PDF. O roteiro de cada nicho fica em `<nicho>/proposta.js`
+  (perguntas, dores → módulos, e os números usados na conta de retorno).
 - Tudo roda no navegador; o que o visitante testa fica no `localStorage` dele. O botão **Reiniciar** limpa.
 - Todas as páginas saem com `noindex` para as empresas fictícias não aparecerem no Google.
 
@@ -31,9 +36,15 @@ Acrescente parâmetros na URL para mostrar a demo com o nome e a cor do cliente:
 https://clinica.wisertech.com.br/?nome=Clínica%20Bella&cor=7c3aed&cidade=Contagem%20–%20MG
 ```
 
+Para mandar ao prospect já com o consultor aberto, acrescente `&proposta=1`:
+
+```
+https://clinica.wisertech.com.br/?nome=Clínica%20Bella&proposta=1
+```
+
 ## Criar uma demo nova
 
-1. Copie uma pasta de nicho (ex.: `servicos/`) com outro nome e ajuste o `config.js`.
+1. Copie uma pasta de nicho (ex.: `servicos/`) com outro nome e ajuste o `config.js` e o `proposta.js`.
 2. Em `vercel.json`, adicione uma regra de host e inclua o nome da pasta na exclusão da última regra.
 3. Adicione o card em `demos/index.html`.
 4. Na Vercel, adicione o domínio `novo.wisertech.com.br` ao projeto e, no Registro.br, um `CNAME novo → cname.vercel-dns.com`.
