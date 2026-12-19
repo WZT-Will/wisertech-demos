@@ -108,14 +108,14 @@
        Montagem da página
        ====================================================================== */
     var B = C.brand;
-    var hasTool = !!C.tool, hasBooking = !!C.booking, hasCatalog = !!C.catalog;
-    var navItems = [['#servicos', C.servicesNav || 'Serviços']];
+    var hasTool = !!C.tool, hasBooking = !!C.booking, hasCatalog = !!C.catalog, hasShowcase = !!C.showcase;
+    var navItems = hasShowcase ? [['#catalogo', C.showcase.nav || 'Coleção'], ['#novidades', C.showcase.reelsNav || 'Novidades'], ['#servicos', C.servicesNav || 'A loja']] : [['#servicos', C.servicesNav || 'Serviços']];
     if (hasCatalog) { navItems.push(['#catalogo', C.catalog.nav || 'Produtos']); }
     if (hasTool) { navItems.push(['#ferramenta', C.tool.nav]); }
     if (hasBooking) { navItems.push(['#agendar', C.booking.nav || 'Agendar']); }
     navItems.push(['#duvidas', 'Dúvidas']);
 
-    var CTA_T = C.hero.ctaTarget || (hasBooking ? '#agendar' : hasCatalog ? '#catalogo' : '#ferramenta');
+    var CTA_T = C.hero.ctaTarget || (hasShowcase || hasCatalog ? '#catalogo' : hasBooking ? '#agendar' : '#ferramenta');
     var SEC_T = C.hero.secondaryTarget || (hasTool ? '#ferramenta' : '#servicos');
     var html = '';
     html += '<div class="demobar" role="region" aria-label="Aviso de demonstração">' +
@@ -143,9 +143,12 @@
         '<div class="actions"><a class="btn" href="' + CTA_T + '">' + esc(C.hero.cta) + '</a>' +
         (C.hero.secondary ? (SEC_T === 'chat' ? '<button type="button" class="btn ghost" data-act="chat">' : '<a class="btn ghost" href="' + SEC_T + '">') + esc(C.hero.secondary) + (SEC_T === 'chat' ? '</button>' : '</a>') : '') + '</div>' +
         '<div class="stats">' + C.stats.map(function (s) { return '<div><strong>' + esc(s[0]) + '</strong>' + esc(s[1]) + '</div>'; }).join('') + '</div>' +
-        '</div><aside class="hero-card" aria-label="' + esc(C.heroCard.title) + '"><h3>' + esc(C.heroCard.title) + '</h3><p>' + esc(C.heroCard.subtitle) + '</p>' +
+        '</div>' + (C.hero.images ? '<div class="hero-media">' + C.hero.images.map(function (src, i) { return '<img src="' + esc(src) + '" alt="" class="hm' + i + '"' + (i ? '' : ' fetchpriority="high"') + '>'; }).join('') + (C.hero.badge ? '<span class="hm-badge">' + esc(C.hero.badge) + '</span>' : '') + '</div>' :
+        '<aside class="hero-card" aria-label="' + esc(C.heroCard.title) + '"><h3>' + esc(C.heroCard.title) + '</h3><p>' + esc(C.heroCard.subtitle) + '</p>' +
         C.heroCard.rows.map(function (r) { return '<div class="hc-row">' + icon(r[0]) + esc(r[1]) + '<span>' + esc(r[2]) + '</span></div>'; }).join('') +
-        '</aside></div></section>';
+        '</aside>') + '</div></section>';
+
+    if (hasShowcase) { html += '<section class="block vt-block" id="catalogo"><div class="wrap" id="showcase-root"></div></section><section class="block alt vt-block" id="novidades"><div class="wrap" id="reels-root"></div></section>'; }
 
     // Serviços
     html += '<section class="block" id="servicos"><div class="wrap"><div class="sec-head"><span class="eyebrow">' + esc(C.servicesNav || 'Serviços') + '</span><h2>' + esc(C.servicesTitle) + '</h2><p>' + esc(C.servicesSubtitle) + '</p></div>' +
@@ -534,7 +537,7 @@
        Painel do dono
        ====================================================================== */
     var drawer = $('#drawer'), tab = 'visao';
-    var TYPE_LABEL = { agenda: 'Agendamento', lead: 'Contato', pedido: 'Pedido', orcamento: C.tool && C.tool.eventLabel || 'Orçamento' };
+    var TYPE_LABEL = { agenda: 'Agendamento', lead: 'Contato', pedido: 'Pedido', orcamento: C.tool && C.tool.eventLabel || 'Orçamento', interesse: 'Interesse', selecao: 'Seleção' };
     function ago(ts) {
         var m = Math.round((Date.now() - ts) / 60000);
         if (m < 1) { return 'agora mesmo'; }
@@ -627,6 +630,10 @@
         if (e.key !== 'Escape') { return; }
         if (!drawer.hidden) { closeDrawer(); } else if (!chatEl.hidden) { chatEl.hidden = true; }
     });
+
+    /* ---------- API para módulos extras (ex.: vitrine do comércio) ---------- */
+    window.WTDEMO = { addEvent: addEvent, esc: esc, icon: icon, brl: brl, maskPhone: maskPhone, validPhone: validPhone, firstName: firstName, state: state, save: save, toast: function (t) { toast(t); } };
+    document.dispatchEvent(new Event('wtdemo:ready'));
 
     /* ---------- Aviso rápido ---------- */
     var toastTimer;

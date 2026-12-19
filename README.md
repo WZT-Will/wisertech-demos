@@ -11,7 +11,7 @@ Site estático (HTML + CSS + JS, sem build), publicado na Vercel num único proj
 | clinica.wisertech.com.br | `clinica/` | Lumière Estética & Saúde | Agenda + avaliação online |
 | odonto.wisertech.com.br | `odonto/` | OdontoVita | Orçamento de tratamento + urgência |
 | servicos.wisertech.com.br | `servicos/` | Reparo Já Serviços | Orçamento instantâneo + visitas |
-| comercio.wisertech.com.br | `comercio/` | Empório Santa Rita | Catálogo com pedido no WhatsApp |
+| comercio.wisertech.com.br | `comercio/` | Atelier Aurora, Casa Lume, Lírio Joalheria, Empório Santa Rita | Vitrine digital premium (sem carrinho), 4 segmentos via `?segmento=moda\|casa\|joias\|gourmet` |
 
 ## Como funciona
 
@@ -25,6 +25,9 @@ Site estático (HTML + CSS + JS, sem build), publicado na Vercel num único proj
   com diagnóstico, módulos recomendados em duas fases, retorno estimado e próximos passos. Dá para enviar
   à WiserTech pelo WhatsApp, copiar o resumo ou salvar em PDF. O roteiro de cada nicho fica em `<nicho>/proposta.js`
   (perguntas, dores → módulos, e os números usados na conta de retorno).
+- A demo de comércio usa `_shared/vitrine.js`: coleções, ficha do produto com galeria e vídeo, novidades em vídeo
+  (formato stories), "Minha seleção" e "Tenho interesse" enviados ao WhatsApp. Os vídeos curtos ficam em
+  `comercio/media/`; fotos e vídeos são do Pexels (licença livre para uso comercial).
 - Tudo roda no navegador; o que o visitante testa fica no `localStorage` dele. O botão **Reiniciar** limpa.
 - Todas as páginas saem com `noindex` para as empresas fictícias não aparecerem no Google.
 

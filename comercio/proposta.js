@@ -1,65 +1,75 @@
-/* Roteiro do Consultor WiserTech para comércios */
+/* Roteiro do Consultor WiserTech para comércios (vitrine digital, sem loja virtual) */
 window.PROPOSTA = {
     publico: 'comércios', seu: 'sua loja', umNegocio: 'uma loja ou comércio',
     askEmpresa: 'Qual o nome da sua loja?', placeholderEmpresa: 'Nome da loja',
-    unidadeVolume: 'contatos de compra', unidadeGanho: 'pedidos', labelTicket: 'tíquete médio',
-    defaults: { volume: 120, ticket: 90, lost: 0.3, conversion: 0.5, minutes: 6 },
+    unidadeVolume: 'pessoas interessadas', unidadeGanho: 'vendas', labelTicket: 'tíquete médio',
+    defaults: { volume: 150, ticket: 250, lost: 0.35, conversion: 0.25, minutes: 8 },
     steps: [
         {
             id: 'tipo', type: 'single', perfil: 'Segmento', ask: 'O que a loja vende?',
             options: [
-                { v: 'alim', l: 'Alimentos, mercearia ou empório' }, { v: 'moda', l: 'Moda e acessórios' }, { v: 'casa', l: 'Casa e construção' },
-                { v: 'pet', l: 'Pet shop' }, { v: 'beleza', l: 'Cosméticos e farmácia' }, { v: 'outro', l: 'Outro' }
-            ]
-        },
-        {
-            id: 'canais', type: 'multi', perfil: 'Onde vende hoje', ask: 'Onde a loja vende hoje?',
-            options: [
-                { v: 'fisica', l: 'Loja física' }, { v: 'whats', l: 'WhatsApp' }, { v: 'insta', l: 'Instagram' },
-                { v: 'market', l: 'iFood ou marketplace', pain: 'Comissão de marketplace consumindo a margem das vendas.', mods: ['catalogo'] },
-                { v: 'site', l: 'Loja virtual própria' }
+                { v: 'moda', l: 'Moda, calçados e acessórios' }, { v: 'casa', l: 'Móveis, decoração e casa' }, { v: 'joias', l: 'Joias, relógios e ótica' },
+                { v: 'gourmet', l: 'Empório, vinhos e alimentos' }, { v: 'beleza', l: 'Cosméticos e perfumaria' }, { v: 'outro', l: 'Outro' }
             ],
-            reply: function (v) { return v.indexOf('whats') >= 0 || v.indexOf('insta') >= 0 ? 'Boa! Quem já vende no WhatsApp tem o cliente na mão; falta só tirar o trabalho manual do meio.' : 'Vender pelo WhatsApp costuma ser o jeito mais rápido de somar faturamento à loja física, sem pagar comissão.'; }
+            reply: function (v) { return 'Ótimo. Para esse ramo, o que mais vende é mostrar o produto de perto: textura, detalhe, tamanho e o produto em uso. É isso que uma vitrine bem feita resolve.'; }
         },
         {
-            id: 'dores', type: 'multi', ask: 'O que mais dá trabalho nas vendas?',
+            id: 'canais', type: 'multi', perfil: 'Onde mostra os produtos hoje', ask: 'Onde você mostra seus produtos hoje?',
             options: [
-                { v: 'pedidos', l: 'Anotar pedido no WhatsApp é demorado e dá erro', pain: 'Pedidos anotados à mão no WhatsApp, com erro de item e de valor.', mods: ['catalogo', 'assistente'] },
-                { v: 'fotos', l: 'Cliente pede foto e preço de tudo, um por um', pain: 'Atendente manda foto e preço item por item para cada cliente.', mods: ['catalogo'] },
-                { v: 'recompra', l: 'Cliente compra uma vez e some', pain: 'Cliente compra uma vez e não volta: nenhuma ação de recompra.', mods: ['fidelidade', 'campanhas'] },
-                { v: 'estoque', l: 'Vendo o que não tenho em estoque', pain: 'Venda de produto sem estoque e cancelamento constrangedor.', mods: ['estoque'] },
-                { v: 'entrega', l: 'Organizar entregas é confuso', pain: 'Entregas organizadas de cabeça, com atraso e cliente perguntando.', mods: ['entregas'] },
-                { v: 'promo', l: 'Divulgar promoção dá muito trabalho', pain: 'Promoções divulgadas manualmente, sem saber quem comprou.', mods: ['campanhas'] }
+                { v: 'fisica', l: 'Só na loja física', pain: 'Os produtos só são vistos por quem passa na porta da loja.', mods: ['vitrine'] },
+                { v: 'insta', l: 'Instagram', pain: 'O Instagram mistura tudo no feed: o cliente não acha a peça que viu semana passada.', mods: ['vitrine', 'link'] },
+                { v: 'whats', l: 'Catálogo do WhatsApp', pain: 'O catálogo do WhatsApp é limitado: poucas fotos, sem vídeo e sem detalhes.', mods: ['vitrine'] },
+                { v: 'site', l: 'Site antigo ou desatualizado', pain: 'Site desatualizado passa a impressão de loja parada.', mods: ['vitrine', 'gestao'] }
             ]
         },
         {
-            id: 'volume', type: 'single', role: 'volume', perfil: 'Contatos de compra por mês', ask: 'Quantos clientes chamam a loja pelo WhatsApp ou Instagram por mês?',
+            id: 'dores', type: 'multi', ask: 'O que mais toma tempo no atendimento?',
+            options: [
+                { v: 'fotos', l: 'Cliente pede foto, medida e preço de tudo, um por um', pain: 'A equipe manda foto, medida e preço item por item para cada cliente.', mods: ['vitrine', 'interesse'] },
+                { v: 'video', l: 'Foto não mostra bem o produto', pain: 'Foto parada não mostra textura, caimento e brilho: o cliente fica em dúvida.', mods: ['videos'] },
+                { v: 'some', l: 'Cliente pergunta e some', pain: 'Interessados somem sem deixar contato, e ninguém volta a falar com eles.', mods: ['interesse', 'crm'] },
+                { v: 'visita', l: 'Cliente chega e a peça não está separada', pain: 'Visitas sem agendamento: o cliente chega e a peça não está separada.', mods: ['agenda'] },
+                { v: 'novidades', l: 'Divulgar novidades dá muito trabalho', pain: 'Divulgar novidades exige montar post e mandar mensagem um a um.', mods: ['videos', 'campanhas'] },
+                { v: 'retorno', l: 'Cliente compra uma vez e não volta', pain: 'Nenhuma ação para trazer de volta quem já comprou.', mods: ['campanhas'] }
+            ]
+        },
+        {
+            id: 'preco', type: 'single', perfil: 'Preços na vitrine', ask: 'Você prefere mostrar preço na vitrine?',
+            options: [
+                { v: 'sim', l: 'Sim, preço visível' }, { v: 'apartir', l: 'Só "a partir de"' },
+                { v: 'consulta', l: 'Não, sob consulta' }, { v: 'misto', l: 'Depende do produto' }
+            ],
+            reply: function (v) { return v === 'consulta' ? 'Perfeito, é comum em joias e móveis. O "Tenho interesse" vira a porta de entrada: o cliente deixa o contato para saber o valor.' : 'Combinado. Você decide produto a produto, e pode mudar quando quiser.'; }
+        },
+        {
+            id: 'volume', type: 'single', role: 'volume', perfil: 'Interessados por mês', ask: 'Quantas pessoas perguntam sobre seus produtos por mês (Instagram, WhatsApp, loja)?',
             options: [{ v: 'a', l: 'Até 50', n: 40 }, { v: 'b', l: 'De 50 a 200', n: 120 }, { v: 'c', l: 'De 200 a 500', n: 350 }, { v: 'd', l: 'Mais de 500', n: 600 }]
         },
         {
-            id: 'perda', type: 'single', role: 'lost', perfil: 'Perguntam e não compram', ask: 'Quantos perguntam e não finalizam a compra?',
+            id: 'perda', type: 'single', role: 'lost', perfil: 'Perguntam e não compram', ask: 'Desses, quantos perguntam e não compram?',
             options: [
                 { v: 'a', l: 'Poucos', n: 0.15 },
                 { v: 'b', l: 'Uns 30%', n: 0.3 },
-                { v: 'c', l: 'Metade ou mais', n: 0.5, pain: 'Metade dos clientes que perguntam não finaliza a compra.' },
+                { v: 'c', l: 'Metade ou mais', n: 0.5, pain: 'Metade dos interessados não compra, e não fica registrado quem eram.' },
                 { v: 'd', l: 'Não sei', n: 0.35, mods: ['crm'] }
             ]
         },
         {
-            id: 'ticket', type: 'single', role: 'ticket', perfil: 'Tíquete médio', ask: 'Qual o valor médio de uma compra?',
-            options: [{ v: 'a', l: 'Até R$ 50', n: 40 }, { v: 'b', l: 'De R$ 50 a R$ 150', n: 90 }, { v: 'c', l: 'De R$ 150 a R$ 400', n: 250 }, { v: 'd', l: 'Acima de R$ 400', n: 600 }]
+            id: 'ticket', type: 'single', role: 'ticket', perfil: 'Tíquete médio', ask: 'Qual o valor médio de uma venda?',
+            options: [{ v: 'a', l: 'Até R$ 100', n: 70 }, { v: 'b', l: 'De R$ 100 a R$ 500', n: 250 }, { v: 'c', l: 'De R$ 500 a R$ 2.000', n: 1000 }, { v: 'd', l: 'Acima de R$ 2.000', n: 3500 }]
         }
     ],
-    base: ['catalogo', 'assistente'],
-    fallback: ['pix', 'campanhas', 'fidelidade', 'crm'],
+    base: ['vitrine', 'interesse'],
+    fallback: ['videos', 'link', 'agenda', 'crm'],
     modules: {
-        catalogo: { fase: 1, name: 'Catálogo com pedido no WhatsApp', desc: 'Fotos, preços e carrinho; o pedido chega pronto e somado, sem comissão de marketplace.', demo: '#catalogo' },
-        assistente: { fase: 1, name: 'Assistente 24h', desc: 'Responde horário, entrega e formas de pagamento, e manda o link do catálogo.', demo: 'chat' },
-        pix: { fase: 1, name: 'Pagamento por Pix com confirmação', desc: 'QR Code no fim do pedido e baixa automática quando o pagamento cai.' },
-        estoque: { fase: 1, name: 'Estoque ligado ao catálogo', desc: 'Produto esgotado sai do catálogo sozinho; reposição avisa quem pediu.' },
-        entregas: { fase: 2, name: 'Gestão de entregas e retirada', desc: 'Roteiro do entregador e aviso ao cliente quando o pedido sai.' },
-        fidelidade: { fase: 2, name: 'Fidelidade e cashback', desc: 'Pontos por compra e lembrete de recompra no tempo certo de cada produto.' },
-        campanhas: { fase: 2, name: 'Campanhas segmentadas no WhatsApp', desc: 'Promoção enviada só para quem comprou aquela categoria, com resultado medido.' },
-        crm: { fase: 2, name: 'Painel de vendas', desc: 'Pedidos, faturamento, produtos mais vendidos e clientes que pararam de comprar.', demo: 'panel' }
+        vitrine: { fase: 1, name: 'Vitrine digital com fichas completas', desc: 'Coleções, fotos grandes e a ficha de cada produto (medidas, material, variações e disponibilidade), com a sua marca.', demo: '#catalogo' },
+        interesse: { fase: 1, name: '"Tenho interesse" e "Minha seleção"', desc: 'O cliente salva as peças favoritas e envia para a loja; chega no seu WhatsApp com nome, contato e o que ele quer.', demo: '#catalogo' },
+        videos: { fase: 1, name: 'Novidades em vídeo', desc: 'Vídeos curtos de cada lançamento, no formato que o cliente já conhece das redes, ligados à ficha do produto.', demo: '#novidades' },
+        link: { fase: 1, name: 'Link direto de cada produto', desc: 'Um link por peça para mandar na conversa, colocar na bio e nos stories.' },
+        agenda: { fase: 2, name: 'Visita com hora marcada', desc: 'O cliente agenda e a equipe já separa as peças que ele salvou.', demo: '#agendar' },
+        gestao: { fase: 2, name: 'Painel para cadastrar produtos', desc: 'Você mesmo adiciona fotos, vídeo, preço e estoque pelo celular, em minutos.' },
+        campanhas: { fase: 2, name: 'Avisos de novidades no WhatsApp', desc: 'Lançamentos enviados para quem já demonstrou interesse naquela coleção.' },
+        assistente: { fase: 2, name: 'Assistente 24h', desc: 'Responde horário, endereço, entrega e formas de pagamento, e leva o cliente para a peça certa.', demo: 'chat' },
+        crm: { fase: 2, name: 'Painel de interesses', desc: 'Quem pediu o quê, produtos mais procurados e vendas potenciais em atendimento.', demo: 'panel' }
     }
 };
