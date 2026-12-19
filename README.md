@@ -55,3 +55,18 @@ https://clinica.wisertech.com.br/?nome=Clínica%20Bella&proposta=1
 ## Testar localmente
 
 Sirva a pasta com qualquer servidor estático (ex.: `npx serve .`) e abra `/contabilidade/`, `/odonto/` etc.
+
+## Propostas registradas
+
+Quando alguém termina o Consultor WiserTech, a proposta vai para o banco Supabase `wisertech-demos`:
+
+- **Anônima** (sempre): nicho, respostas, dores, módulos, pacote e retorno estimado, sem nome, empresa ou contato.
+- **Contato** (só se a pessoa quiser): nome, empresa e WhatsApp, com a autorização marcada.
+
+A chave publicável no `_shared/proposta.js` só permite **inserir**; ler, alterar e apagar exige login de admin
+(RLS na tabela `propostas`, admins na tabela `admins`). Há limite de 6 envios por sessão e 120 a cada 10 minutos.
+
+**Painel:** https://demos.wisertech.com.br/propostas/ — contatos com status e anotações, todas as propostas
+montadas, filtros, botão de WhatsApp e exportação para planilha.
+
+Em `localhost` nada é gravado (acrescente `?gravar=1` para testar a gravação).

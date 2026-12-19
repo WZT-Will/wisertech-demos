@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Propostas recebidas · WiserTech</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/_shared/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #080c14; --card: #0f1623; --line: rgba(255,255,255,.09); --ink: #e2e8f0; --mute: #94a3b8; --cyan: #06b6d4; --blue: #3b82f6; --green: #22c55e; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 Inter, system-ui, sans-serif; }
+        a { color: var(--cyan); }
+        .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+        header { border-bottom: 1px solid var(--line); }
+        header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+        .logo { font-weight: 800; font-size: 18px; color: #fff; text-decoration: none; }
+        .logo span { background: linear-gradient(135deg, var(--cyan), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .logo small { font-weight: 500; font-size: 13px; color: var(--mute); margin-left: 10px; }
+        button, select, input, textarea { font: inherit; }
+        .btn { border: 1px solid var(--line); background: none; color: var(--ink); border-radius: 10px; padding: 8px 14px; cursor: pointer; font-weight: 600; }
+        .btn:hover { border-color: var(--cyan); }
+        .btn.pri { background: linear-gradient(135deg, var(--cyan), var(--blue)); border: 0; color: #fff; }
+        .btn:disabled { opacity: .6; cursor: wait; }
+        /* login */
+        .auth { max-width: 380px; margin: 10vh auto; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: grid; gap: 12px; }
+        .auth h1 { margin: 0; font-size: 20px; color: #fff; }
+        .auth p { margin: 0; color: var(--mute); }
+        .auth input { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: #fff; }
+        .auth .link { background: none; border: 0; color: var(--cyan); cursor: pointer; padding: 0; justify-self: start; }
+        .msg { font-size: 13px; padding: 10px 12px; border-radius: 10px; background: rgba(6,182,212,.1); color: #a5f3fc; }
+        .msg.err { background: rgba(239,68,68,.12); color: #fca5a5; }
+        .uid { font-family: ui-monospace, monospace; font-size: 12px; word-break: break-all; color: #fff; }
+        /* painel */
+        .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 24px 0; }
+        .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+        .kpi strong { display: block; font-size: 26px; color: #fff; }
+        .kpi span { color: var(--mute); font-size: 13px; }
+        .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+        .bar h2 { margin: 0 auto 0 0; font-size: 18px; color: #fff; }
+        .bar select, .bar input { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+        .tabs { display: flex; gap: 6px; margin: 0 0 16px; }
+        .tabs button { border: 0; background: none; color: var(--mute); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+        .tabs button[aria-selected="true"] { background: rgba(6,182,212,.12); color: #fff; }
+        .list { display: grid; gap: 10px; }
+        .row { background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+        .row summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr auto; gap: 12px; align-items: center; padding: 14px 16px; }
+        .row summary::-webkit-details-marker { display: none; }
+        .row[open] summary { border-bottom: 1px solid var(--line); }
+        .who b { color: #fff; display: block; }
+        .who small, .cell small { color: var(--mute); display: block; font-size: 12px; }
+        .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: rgba(255,255,255,.07); color: var(--ink); text-transform: uppercase; letter-spacing: .03em; }
+        .pill.nova { background: rgba(6,182,212,.15); color: #67e8f9; }
+        .pill.contatada { background: rgba(59,130,246,.15); color: #93c5fd; }
+        .pill.reuniao { background: rgba(168,85,247,.15); color: #d8b4fe; }
+        .pill.fechada { background: rgba(34,197,94,.15); color: #86efac; }
+        .pill.descartada { background: rgba(148,163,184,.12); color: #94a3b8; }
+        .detail { padding: 16px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+        .detail h4 { margin: 0 0 6px; font-size: 13px; color: var(--mute); text-transform: uppercase; letter-spacing: .05em; }
+        .detail ul { margin: 0 0 14px; padding-left: 18px; }
+        .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 14px; }
+        .kv dt { color: var(--mute); } .kv dd { margin: 0; color: #fff; }
+        .actions { display: grid; gap: 8px; align-content: start; }
+        .actions select, .actions textarea { width: 100%; background: rgba(255,255,255,.04); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+        .actions textarea { min-height: 90px; resize: vertical; }
+        .wa { display: inline-flex; justify-content: center; padding: 10px; border-radius: 10px; background: var(--green); color: #fff; text-decoration: none; font-weight: 700; }
+        .empty { text-align: center; padding: 40px; color: var(--mute); background: var(--card); border: 1px dashed var(--line); border-radius: 16px; }
+        .nichos { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 24px; }
+        .nichos span { background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; font-size: 13px; color: var(--mute); }
+        .nichos b { color: #fff; }
+        @media (max-width: 760px) {
+            .row summary { grid-template-columns: 1fr auto; }
+            .row summary .cell.hide-m { display: none; }
+            .detail { grid-template-columns: 1fr; }
+            .logo small { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header><div class="wrap"><a class="logo" href="/">Wiser<span>Tech</span><small>Propostas recebidas</small></a><div id="who"></div></div></header>
+    <main class="wrap" id="app"><p style="color:var(--mute);padding:40px 0">Carregando…</p></main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+    <script>
+    (function () {
+        'use strict';
+        var sb = window.supabase.createClient('https://zgbylsipfdcvtsuuyifr.supabase.co', 'sb_publishable_RRyItp_UNI-Uy-thp02ITA_na-mMF8r');
+        var app = document.getElementById('app'), who = document.getElementById('who');
+        var NICHOS = { contabilidade: 'Contabilidade', advocacia: 'Advocacia', clinica: 'Clínica', odonto: 'Odonto', servicos: 'Serviços', comercio: 'Comércio' };
+        var STATUS = [['nova', 'Nova'], ['contatada', 'Contatada'], ['reuniao', 'Reunião marcada'], ['fechada', 'Fechada'], ['descartada', 'Descartada']];
+        var rows = [], view = 'contato', filtroNicho = '', filtroStatus = '', busca = '';
+
+        function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+        function brl(n) { return Number(n || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }); }
+        function dt(s) { return new Date(s).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }); }
+        function tel(d) { d = String(d || ''); return d.length === 11 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7) : d.length === 10 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6) : d; }
+
+        /* ---------- Login ---------- */
+        function authView(mode, note, isErr) {
+            who.innerHTML = '';
+            var signup = mode === 'signup';
+            app.innerHTML = '<form class="auth" id="auth"><h1>' + (signup ? 'Criar acesso' : 'Entrar') + '</h1>' +
+                '<p>' + (signup ? 'Primeiro acesso ao painel. Depois de criar, confirme pelo e-mail e peça a liberação.' : 'Área restrita da WiserTech.') + '</p>' +
+                (note ? '<div class="msg' + (isErr ? ' err' : '') + '">' + note + '</div>' : '') +
+                '<input type="email" id="em" placeholder="E-mail" autocomplete="email" required>' +
+                '<input type="password" id="pw" placeholder="Senha (mín. 8 caracteres)" autocomplete="' + (signup ? 'new-password' : 'current-password') + '" minlength="8" required>' +
+                '<button class="btn pri" type="submit">' + (signup ? 'Criar acesso' : 'Entrar') + '</button>' +
+                '<button class="link" type="button" id="sw">' + (signup ? 'Já tenho acesso' : 'Primeiro acesso? Criar conta') + '</button></form>';
+            document.getElementById('sw').onclick = function () { authView(signup ? 'login' : 'signup'); };
+            document.getElementById('auth').onsubmit = function (e) {
+                e.preventDefault();
+                var em = document.getElementById('em').value.trim(), pw = document.getElementById('pw').value, b = e.target.querySelector('.pri');
+                b.disabled = true;
+                var p = signup
+                    ? sb.auth.signUp({ email: em, password: pw, options: { emailRedirectTo: location.origin + location.pathname } })
+                    : sb.auth.signInWithPassword({ email: em, password: pw });
+                p.then(function (res) {
+                    if (res.error) { return authView(mode, traduz(res.error.message), true); }
+                    if (signup && !res.data.session) { return authView('login', 'Conta criada. Abra o e-mail de confirmação que o Supabase enviou, clique no link e depois entre aqui.'); }
+                    start();
+                });
+            };
+        }
+        function traduz(m) {
+            if (/Invalid login/i.test(m)) { return 'E-mail ou senha incorretos.'; }
+            if (/not confirmed/i.test(m)) { return 'Confirme o e-mail antes de entrar (veja sua caixa de entrada).'; }
+            if (/already registered/i.test(m)) { return 'Este e-mail já tem acesso. Use “Entrar”.'; }
+            if (/rate limit/i.test(m)) { return 'Muitas tentativas. Aguarde alguns minutos.'; }
+            return esc(m);
+        }
+
+        /* ---------- Dados ---------- */
+        function start() {
+            sb.auth.getSession().then(function (r) {
+                var s = r.data.session;
+                if (!s) { return authView('login'); }
+                who.innerHTML = '<button class="btn" id="out">Sair</button>';
+                document.getElementById('out').onclick = function () { sb.auth.signOut().then(function () { authView('login'); }); };
+                sb.from('admins').select('user_id').then(function (a) {
+                    if (a.error || !a.data.length) {
+                        app.innerHTML = '<div class="auth"><h1>Acesso aguardando liberação</h1><p>Sua conta foi criada, mas ainda não tem permissão para ver as propostas.</p><div class="msg">Identificador da conta:<div class="uid">' + esc(s.user.id) + '</div></div><button class="btn" onclick="location.reload()">Já liberado? Recarregar</button></div>';
+                        return;
+                    }
+                    load();
+                });
+            });
+        }
+        function load() {
+            sb.from('propostas').select('*').order('created_at', { ascending: false }).limit(1000).then(function (r) {
+                if (r.error) { app.innerHTML = '<div class="msg err">Erro ao carregar: ' + esc(r.error.message) + '</div>'; return; }
+                rows = r.data; render();
+            });
+        }
+
+        /* ---------- Painel ---------- */
+        function render() {
+            var contatos = rows.filter(function (x) { return x.tipo === 'contato'; });
+            var anon = rows.filter(function (x) { return x.tipo === 'anonima'; });
+            var abertas = contatos.filter(function (x) { return x.status === 'nova'; }).length;
+            var mes = new Date(); mes.setDate(1); mes.setHours(0, 0, 0, 0);
+            var doMes = anon.filter(function (x) { return new Date(x.created_at) >= mes; }).length;
+            var potencial = contatos.filter(function (x) { return x.status !== 'descartada'; }).reduce(function (s, x) { return s + Number(x.ganho_mes || 0); }, 0);
+            var porNicho = {};
+            anon.forEach(function (x) { porNicho[x.nicho] = (porNicho[x.nicho] || 0) + 1; });
+
+            var list = (view === 'contato' ? contatos : anon).filter(function (x) {
+                if (filtroNicho && x.nicho !== filtroNicho) { return false; }
+                if (filtroStatus && x.status !== filtroStatus) { return false; }
+                if (busca) { var t = [x.nome, x.empresa, x.whatsapp, x.nicho, x.segmento, x.notas].join(' ').toLowerCase(); if (t.indexOf(busca) < 0) { return false; } }
+                return true;
+            });
+
+            app.innerHTML =
+                '<div class="kpis">' +
+                kpi(contatos.length, 'contatos com WhatsApp') + kpi(abertas, 'aguardando seu retorno') +
+                kpi(anon.length, 'propostas montadas no total') + kpi(doMes, 'propostas neste mês') +
+                kpi(brl(potencial), 'retorno estimado/mês dos contatos') + '</div>' +
+                (Object.keys(porNicho).length ? '<div class="nichos">' + Object.keys(porNicho).sort(function (a, b) { return porNicho[b] - porNicho[a]; }).map(function (k) { return '<span>' + esc(NICHOS[k] || k) + ' <b>' + porNicho[k] + '</b></span>'; }).join('') + '</div>' : '') +
+                '<div class="tabs" role="tablist">' + tab('contato', 'Contatos (' + contatos.length + ')') + tab('anonima', 'Todas as propostas montadas (' + anon.length + ')') + '</div>' +
+                '<div class="bar"><h2>' + (view === 'contato' ? 'Quem pediu contato' : 'Propostas montadas (sem dados pessoais)') + '</h2>' +
+                '<input id="q" type="search" placeholder="Buscar" value="' + esc(busca) + '">' +
+                '<select id="fn"><option value="">Todos os nichos</option>' + Object.keys(NICHOS).map(function (k) { return '<option value="' + k + '"' + (filtroNicho === k ? ' selected' : '') + '>' + NICHOS[k] + '</option>'; }).join('') + '</select>' +
+                (view === 'contato' ? '<select id="fs"><option value="">Todos os status</option>' + STATUS.map(function (s) { return '<option value="' + s[0] + '"' + (filtroStatus === s[0] ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select>' : '') +
+                '<button class="btn" id="csv">Exportar planilha</button><button class="btn" id="rl">Atualizar</button></div>' +
+                '<div class="list">' + (list.length ? list.map(rowHtml).join('') : '<div class="empty">' + (rows.length ? 'Nada com esses filtros.' : 'Nenhuma proposta ainda. Elas aparecem aqui assim que alguém terminar o Consultor WiserTech numa demo.') + '</div>') + '</div>';
+
+            bind(list);
+        }
+        function kpi(v, l) { return '<div class="kpi"><strong>' + v + '</strong><span>' + l + '</span></div>'; }
+        function tab(v, l) { return '<button type="button" role="tab" data-tab="' + v + '" aria-selected="' + (view === v) + '">' + l + '</button>'; }
+        function statusLabel(v) { var s = STATUS.filter(function (x) { return x[0] === v; })[0]; return s ? s[1] : v; }
+
+        function rowHtml(x) {
+            var resp = x.respostas || {};
+            var contato = x.tipo === 'contato';
+            var waMsg = 'Olá, ' + String(x.nome || '').split(' ')[0] + '! Aqui é da WiserTech. Recebi a proposta que você montou na nossa demonstração de ' + (NICHOS[x.nicho] || x.nicho) + (x.empresa ? ' para a ' + x.empresa : '') + '. Podemos marcar a conversa de 30 minutos?';
+            return '<details class="row" data-id="' + x.id + '"><summary>' +
+                '<div class="who"><b>' + (contato ? esc(x.nome) + (x.empresa ? ' · ' + esc(x.empresa) : '') : 'Visitante anônimo') + '</b><small>' + dt(x.created_at) + (contato ? ' · ' + esc(tel(x.whatsapp)) : '') + '</small></div>' +
+                '<div class="cell hide-m">' + esc(NICHOS[x.nicho] || x.nicho) + (x.segmento ? '<small>' + esc(x.segmento) + '</small>' : '') + '</div>' +
+                '<div class="cell hide-m">Pacote ' + esc(x.pacote || '–') + '<small>' + esc(x.prazo || '') + '</small></div>' +
+                '<div class="cell hide-m">' + brl(x.ganho_mes) + '<small>retorno estimado/mês</small></div>' +
+                '<div>' + (contato ? '<span class="pill ' + x.status + '">' + statusLabel(x.status) + '</span>' : '') + '</div></summary>' +
+                '<div class="detail"><div>' +
+                '<h4>Respostas</h4><dl class="kv">' + Object.keys(resp).map(function (k) { return '<dt>' + esc(resp[k].pergunta) + '</dt><dd>' + esc(resp[k].resposta) + '</dd>'; }).join('') + '</dl>' +
+                ((x.dores || []).length ? '<h4>Dores</h4><ul>' + x.dores.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' : '') +
+                '<h4>Módulos recomendados</h4><ul>' + (x.modulos || []).map(function (m) { return '<li>Fase ' + m.fase + ': ' + esc(m.nome) + '</li>'; }).join('') + '</ul>' +
+                '<small style="color:var(--mute)">Origem: ' + esc(x.origem || '') + '</small></div>' +
+                (contato ? '<div class="actions">' +
+                    '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/55' + esc(x.whatsapp) + '?text=' + encodeURIComponent(waMsg) + '">Chamar no WhatsApp</a>' +
+                    '<label>Status<select data-st>' + STATUS.map(function (s) { return '<option value="' + s[0] + '"' + (x.status === s[0] ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label>' +
+                    '<label>Anotações<textarea data-nt placeholder="Ex.: ligar quinta à tarde; quer começar pela agenda.">' + esc(x.notas || '') + '</textarea></label>' +
+                    '<button class="btn pri" data-save>Salvar</button><button class="btn" data-del>Excluir (pedido do titular)</button></div>' : '<div></div>') +
+                '</div></details>';
+        }
+
+        function bind(list) {
+            Array.prototype.forEach.call(app.querySelectorAll('[data-tab]'), function (b) { b.onclick = function () { view = b.getAttribute('data-tab'); filtroStatus = ''; render(); }; });
+            var q = document.getElementById('q');
+            q.oninput = function () { busca = q.value.trim().toLowerCase(); var pos = q.selectionStart; render(); var n = document.getElementById('q'); n.focus(); n.setSelectionRange(pos, pos); };
+            document.getElementById('fn').onchange = function (e) { filtroNicho = e.target.value; render(); };
+            var fs = document.getElementById('fs'); if (fs) { fs.onchange = function (e) { filtroStatus = e.target.value; render(); }; }
+            document.getElementById('rl').onclick = load;
+            document.getElementById('csv').onclick = function () { exportCsv(list); };
+            Array.prototype.forEach.call(app.querySelectorAll('.row'), function (el) {
+                var id = el.getAttribute('data-id'), sv = el.querySelector('[data-save]'), dl = el.querySelector('[data-del]');
+                if (sv) {
+                    sv.onclick = function () {
+                        sv.disabled = true;
+                        var patch = { status: el.querySelector('[data-st]').value, notas: el.querySelector('[data-nt]').value.slice(0, 4000) || null };
+                        sb.from('propostas').update(patch).eq('id', id).then(function (r) {
+                            sv.disabled = false;
+                            if (r.error) { return alert('Não salvou: ' + r.error.message); }
+                            var x = rows.filter(function (y) { return y.id === id; })[0]; x.status = patch.status; x.notas = patch.notas;
+                            sv.textContent = 'Salvo ✓'; setTimeout(function () { render(); }, 700);
+                        });
+                    };
+                }
+                if (dl) {
+                    dl.onclick = function () {
+                        if (!confirm('Excluir os dados pessoais deste contato? A proposta anônima continua nas estatísticas. Não dá para desfazer.')) { return; }
+                        sb.from('propostas').delete().eq('id', id).then(function (r) {
+                            if (r.error) { return alert('Não excluiu: ' + r.error.message); }
+                            rows = rows.filter(function (y) { return y.id !== id; }); render();
+                        });
+                    };
+                }
+            });
+        }
+
+        function exportCsv(list) {
+            var cols = ['Data', 'Tipo', 'Nome', 'Empresa', 'WhatsApp', 'Nicho', 'Segmento', 'Pacote', 'Prazo', 'Retorno estimado/mês', 'Status', 'Dores', 'Módulos', 'Respostas', 'Anotações'];
+            var lines = [cols].concat(list.map(function (x) {
+                var resp = x.respostas || {};
+                return [dt(x.created_at), x.tipo, x.nome, x.empresa, tel(x.whatsapp), NICHOS[x.nicho] || x.nicho, x.segmento, x.pacote, x.prazo, x.ganho_mes, x.tipo === 'contato' ? statusLabel(x.status) : '',
+                    (x.dores || []).join(' | '), (x.modulos || []).map(function (m) { return m.nome; }).join(' | '),
+                    Object.keys(resp).map(function (k) { return resp[k].pergunta + ': ' + resp[k].resposta; }).join(' | '), x.notas];
+            }));
+            var csv = '\ufeff' + lines.map(function (l) { return l.map(function (c) { c = c == null ? '' : String(c); if (/^[=+\-@]/.test(c)) { c = "'" + c; } return '"' + c.replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+            a.download = 'propostas-wisertech-' + new Date().toISOString().slice(0, 10) + '.csv';
+            a.click();
+        }
+
+        sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_OUT') { authView('login'); } });
+        start();
+    })();
+    </script>
+</body>
+</html>

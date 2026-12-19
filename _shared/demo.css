@@ -506,3 +506,18 @@ body.premium .hero { background: linear-gradient(180deg, var(--accent-soft), #ff
 .vt-st-f .btn { width: 100%; }
 @media (max-width: 560px) { .vt-st { height: 100vh; border-radius: 0; } }
 .vt-sent .wa-preview b { display: inline; }
+
+/* Consultor: envio da proposta com consentimento */
+.pp-lead { display: grid; gap: 8px; margin-top: 12px; padding: 16px; border-radius: 16px; background: rgba(6,182,212,.08); border: 1px solid rgba(6,182,212,.35); color: #e2e8f0; }
+.pp-lead > b { font-size: 15px; color: #fff; }
+.pp-lead > span { font-size: 13px; color: #cbd5e1; }
+.pp-lead input[type="tel"] { padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font: inherit; font-size: 15px; }
+.pp-lead input[type="tel"]:focus { outline: 2px solid var(--wt-cyan); border-color: transparent; }
+.pp-consent { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; line-height: 1.45; color: #cbd5e1; cursor: pointer; }
+.pp-consent input { margin-top: 2px; accent-color: #06b6d4; flex: none; width: 16px; height: 16px; }
+.pp-lead .pp-cta { background: linear-gradient(135deg, #06b6d4, #3b82f6); border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.pp-lead .pp-cta:disabled { opacity: .7; cursor: wait; }
+.pp-err { color: #fca5a5; font-size: 12px; }
+.pp-lead.ok { background: rgba(34,197,94,.1); border-color: rgba(34,197,94,.4); }
+.pp-actions .pp-cta.wa { background: none; border: 1px solid #22c55e; color: #86efac; padding: 11px 16px; }
+.pp-actions .pp-cta.wa:hover { background: rgba(34,197,94,.12); }

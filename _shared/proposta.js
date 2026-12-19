@@ -13,6 +13,9 @@
 
     var WT_WHATSAPP = '5531975095497';
     var KEY = 'wtproposta:' + C.slug;
+    // Banco das propostas (Supabase). A chave publicável só permite INSERIR: ler exige login de admin.
+    var SB_URL = 'https://zgbylsipfdcvtsuuyifr.supabase.co';
+    var SB_KEY = 'sb_publishable_RRyItp_UNI-Uy-thp02ITA_na-mMF8r';
 
     function esc(s) {
         return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -313,8 +316,9 @@
             '<li><b>Proposta comercial fechada</b> com investimento, prazo e o que está incluso, em até 48h.</li>' +
             '<li><b>Fase 1 no ar em ' + r.sem1 + ' semanas</b>, com a sua marca, seus serviços e seu WhatsApp.</li></ol>' +
             '</div>' +
+            leadHtml() +
             '<div class="pp-actions">' +
-            '<a class="pp-cta" href="' + waLink(waText(r)) + '" target="_blank" rel="noopener">Enviar para a WiserTech no WhatsApp</a>' +
+            '<a class="pp-cta wa" href="' + waLink(waText(r)) + '" target="_blank" rel="noopener">' + (st.sentContact ? 'Falar agora no WhatsApp' : 'Prefiro chamar no WhatsApp') + '</a>' +
             '<button type="button" class="pp-sec" data-pp="copy">Copiar resumo</button>' +
             '<button type="button" class="pp-sec" data-pp="print">Salvar em PDF</button>' +
             '</div>';
@@ -322,7 +326,84 @@
         quick.innerHTML = '<button type="button" class="pp-chip" data-pp="restart">Refazer com outras respostas</button>';
         if (!instant) { setTimeout(function () { body.scrollTop = m.offsetTop - 12; }, 30); }
         progress();
+        recordAnon(r);
     }
+
+    /* ---------- Registro no banco ---------- */
+    function uuid() {
+        if (window.crypto && crypto.randomUUID) { return crypto.randomUUID(); }
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+    }
+    function payload(r, tipo, extra) {
+        var resp = {};
+        P.steps.concat(STEPS.filter(function (x) { return x.id === 'prazo'; })).forEach(function (s) {
+            if (st.answers[s.id] != null) { resp[s.id] = { pergunta: s.perfil || s.ask, resposta: answerLabel(s) }; }
+        });
+        var pz = STEPS.filter(function (x) { return x.id === 'prazo'; })[0];
+        var row = {
+            sessao: st.sessao, tipo: tipo, nicho: String(C.slug).slice(0, 40),
+            segmento: (params.get('segmento') || C.segment || '').slice(0, 40) || null,
+            pacote: r.pacote[0], prazo: answerLabel(pz).slice(0, 60), ganho_mes: r.ganhoMes,
+            respostas: resp,
+            modulos: r.keys.map(function (k) { return { id: k, nome: P.modules[k].name, fase: P.modules[k].fase === 1 ? 1 : 2, motivo: r.mods[k] }; }),
+            dores: r.pains,
+            origem: (location.host + location.pathname).slice(0, 300)
+        };
+        for (var k in extra) { row[k] = extra[k]; }
+        return row;
+    }
+    function record(row) {
+        if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !/[?&]gravar=1/.test(location.search)) { return Promise.resolve(); }   // testes locais não poluem o banco
+        return fetch(SB_URL + '/rest/v1/propostas', {
+            method: 'POST',
+            headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+            body: JSON.stringify(row)
+        }).then(function (res) { if (!res.ok) { throw new Error('HTTP ' + res.status); } });
+    }
+    function recordAnon(r) {
+        if (st.savedAnon) { return; }
+        if (!st.sessao) { st.sessao = uuid(); }
+        st.savedAnon = true; save();
+        record(payload(r, 'anonima', {})).catch(function () { st.savedAnon = false; save(); });
+    }
+    function leadHtml() {
+        if (st.sentContact) {
+            return '<div class="pp-lead ok" id="pp-lead"><b>Proposta enviada para a WiserTech.</b><span>Vamos te chamar no WhatsApp em até 1 dia útil para marcar a conversa.</span></div>';
+        }
+        return '<form class="pp-lead" id="pp-lead" novalidate>' +
+            '<b>Quer conversar sobre esta proposta?</b><span>Deixe seu WhatsApp e a WiserTech entra em contato com você.</span>' +
+            '<input id="pp-wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="(31) 99999-9999" maxlength="16" aria-label="Seu WhatsApp">' +
+            '<label class="pp-consent"><input type="checkbox" id="pp-ok"> Autorizo a WiserTech a guardar esta proposta e meu contato para falar comigo sobre ela. Posso pedir a exclusão a qualquer momento.</label>' +
+            '<button type="submit" class="pp-cta">Enviar proposta à WiserTech</button><small class="pp-err" id="pp-err" hidden></small></form>';
+    }
+    function maskTel(v) {
+        var d = v.replace(/\D/g, '').slice(0, 11);
+        if (d.length <= 2) { return d.length ? '(' + d : ''; }
+        if (d.length <= 6) { return '(' + d.slice(0, 2) + ') ' + d.slice(2); }
+        if (d.length <= 10) { return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6); }
+        return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+    }
+    document.addEventListener('input', function (e) { if (e.target.id === 'pp-wa') { e.target.value = maskTel(e.target.value); } });
+    document.addEventListener('submit', function (e) {
+        if (e.target.id !== 'pp-lead') { return; }
+        e.preventDefault();
+        var f = e.target, err = $('#pp-err', f), tel = $('#pp-wa', f).value.replace(/\D/g, ''), btn = $('button', f);
+        var fail = function (m) { err.textContent = m; err.hidden = false; };
+        if (tel.length < 10) { return fail('Informe um WhatsApp com DDD.'); }
+        if (!$('#pp-ok', f).checked) { return fail('Marque a autorização para podermos guardar e responder.'); }
+        err.hidden = true; btn.disabled = true; btn.textContent = 'Enviando…';
+        if (!st.sessao) { st.sessao = uuid(); }
+        record(payload(build(), 'contato', {
+            nome: String(st.answers.nome || '').slice(0, 80), empresa: String(st.answers.empresa || '').slice(0, 120) || null,
+            whatsapp: tel, consentimento: true
+        })).then(function () {
+            st.sentContact = true; save();
+            f.outerHTML = leadHtml();
+        }).catch(function () {
+            btn.disabled = false; btn.textContent = 'Enviar proposta à WiserTech';
+            fail('Não consegui enviar agora. Tente de novo ou use o botão do WhatsApp abaixo.');
+        });
+    });
 
     function waLink(text) { return 'https://wa.me/' + WT_WHATSAPP + '?text=' + encodeURIComponent(text); }
     function waText(r) {
