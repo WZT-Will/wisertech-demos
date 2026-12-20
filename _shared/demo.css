@@ -145,6 +145,8 @@ section.alt { background: var(--bg-2); border-block: 1px solid var(--line); }
 .result ul { list-style: none; padding: 0; margin: 0 0 16px; }
 .result li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed color-mix(in srgb, var(--accent) 30%, transparent); font-size: 15px; }
 .result li b { white-space: nowrap; }
+.two > * { min-width: 0; }
+@media (max-width: 600px) { .result li b { white-space: normal; text-align: right; overflow-wrap: anywhere; } }
 .result .note { font-size: 13px; color: var(--ink-2); margin: 0 0 16px; }
 .result.empty { display: grid; place-items: center; text-align: center; color: var(--muted); }
 
