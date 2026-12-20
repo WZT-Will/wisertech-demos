@@ -268,7 +268,7 @@
         if (!e.target.closest('[data-act="tool-lead"]')) { return; }
         var box = $('#tool-lead');
         box.innerHTML = '<div class="field"><label for="tl-nome">Seu nome</label><input id="tl-nome" autocomplete="name" placeholder="Ex.: Mariana Souza"></div>' +
-            '<div class="field"><label for="tl-tel">WhatsApp</label><input id="tl-tel" inputmode="tel" autocomplete="tel" placeholder="(31) 90000-0000"></div>' +
+            '<div class="field"><label for="tl-tel">WhatsApp</label><input id="tl-tel" inputmode="tel" autocomplete="tel" placeholder="(35) 90000-0000"></div>' +
             '<button type="button" class="btn block" data-act="tool-send">Enviar</button>';
         $('#tl-nome').focus();
     });
@@ -327,7 +327,7 @@
             '<li><span>Data</span><b>' + (bk.day ? esc(fmtDate(new Date(bk.day))) : '—') + '</b></li>' +
             '<li><span>Horário</span><b>' + (bk.slot || '—') + '</b></li></ul>' +
             '<div class="field"><label for="bk-nome">Seu nome</label><input id="bk-nome" autocomplete="name" placeholder="Ex.: Mariana Souza"></div>' +
-            '<div class="field"><label for="bk-tel">WhatsApp</label><input id="bk-tel" inputmode="tel" autocomplete="tel" placeholder="(31) 90000-0000"></div>' +
+            '<div class="field"><label for="bk-tel">WhatsApp</label><input id="bk-tel" inputmode="tel" autocomplete="tel" placeholder="(35) 90000-0000"></div>' +
             '<button type="button" class="btn block" data-act="bk-confirm"' + (ready ? '' : ' disabled') + '>' + esc(K.confirmLabel || 'Confirmar agendamento') + '</button>';
     }
     if (hasBooking) {
@@ -418,7 +418,7 @@
             '<div class="field"><span class="lbl">Entrega</span><div class="chips">' + K.shipping.map(function (s, i) { return '<button type="button" class="chip" data-ship="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(s[0]) + (s[1] ? ' · ' + brl(s[1]) : ' · grátis') + '</button>'; }).join('') + '</div></div>' +
             '<div class="field"><span class="lbl">Pagamento</span><div class="chips">' + ['Pix', 'Cartão na entrega', 'Dinheiro'].map(function (p, i) { return '<button type="button" class="chip" data-pay="' + esc(p) + '" aria-pressed="' + (i === 0) + '">' + p + '</button>'; }).join('') + '</div></div>' +
             '<div class="field"><label for="co-nome">Seu nome</label><input id="co-nome" autocomplete="name" placeholder="Ex.: Mariana Souza"></div>' +
-            '<div class="field"><label for="co-tel">WhatsApp</label><input id="co-tel" inputmode="tel" autocomplete="tel" placeholder="(31) 90000-0000"></div>' +
+            '<div class="field"><label for="co-tel">WhatsApp</label><input id="co-tel" inputmode="tel" autocomplete="tel" placeholder="(35) 90000-0000"></div>' +
             '<button type="button" class="btn block" data-act="co-send">Enviar pedido</button></div>' +
             '<div class="result"><div class="k">Seu pedido</div><ul>' + K.products.filter(function (p) { return cart[p.id]; }).map(function (p) {
                 return '<li><span>' + cart[p.id] + '× ' + esc(p.name) + '</span><b>' + brl(cart[p.id] * p.price) + '</b></li>';

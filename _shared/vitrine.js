@@ -127,7 +127,7 @@
         $('#vt-act').innerHTML = '<div class="vt-form"><b>Como podemos te atender?</b>' +
             '<div class="vt-intents">' + opts.map(function (o, i) { return '<button type="button" class="vt-chip" data-vt-intent="' + esc(o) + '" aria-pressed="' + (i === 0) + '">' + esc(o) + '</button>'; }).join('') + '</div>' +
             '<div class="field"><label for="vt-nome">Seu nome</label><input id="vt-nome" autocomplete="name"></div>' +
-            '<div class="field"><label for="vt-tel">WhatsApp</label><input id="vt-tel" inputmode="tel" autocomplete="tel" placeholder="(31) 99999-0000"></div>' +
+            '<div class="field"><label for="vt-tel">WhatsApp</label><input id="vt-tel" inputmode="tel" autocomplete="tel" placeholder="(35) 99999-0000"></div>' +
             '<button type="button" class="btn block" data-vt="send-interest">Enviar para a loja</button></div>';
         $('#vt-nome').focus();
     }
@@ -173,7 +173,7 @@
             '<p class="vt-desc">' + esc(S.selectionText || 'Envie sua seleção para a loja e receba atendimento personalizado: disponibilidade, mais fotos e condições.') + '</p>' +
             '<ul class="vt-sel-list">' + items.map(function (p) { return '<li><img src="' + img(p.imgs[0], 160) + '" alt=""><div><b>' + esc(p.name) + '</b><small>' + esc(priceLabel(p)) + '</small></div><button type="button" data-vt-fav="' + p.id + '" aria-label="Remover">×</button></li>'; }).join('') + '</ul>' +
             '<div id="vt-act"><div class="field"><label for="vt-nome">Seu nome</label><input id="vt-nome" autocomplete="name"></div>' +
-            '<div class="field"><label for="vt-tel">WhatsApp</label><input id="vt-tel" inputmode="tel" autocomplete="tel" placeholder="(31) 99999-0000"></div>' +
+            '<div class="field"><label for="vt-tel">WhatsApp</label><input id="vt-tel" inputmode="tel" autocomplete="tel" placeholder="(35) 99999-0000"></div>' +
             '<button type="button" class="btn block" data-vt="send-sel">Enviar minha seleção</button></div></div></div>';
         modal._sel = items;
         modal.hidden = false; document.documentElement.classList.add('pp-lock');

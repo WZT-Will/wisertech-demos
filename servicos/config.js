@@ -4,7 +4,7 @@ window.DEMO = {
     niche: 'Prestadores de serviço',
     brand: {
         name: 'Reparo Já Serviços', initials: 'RJ', tagline: 'Elétrica, hidráulica, pintura e reparos',
-        accent: '#ea580c', accentDark: '#c2410c', accentSoft: '#fff7ed', city: 'Belo Horizonte e região', address: 'Atendimento em domicílio', hours: 'Seg a sáb, 7h às 19h · Orçamento online 24h'
+        accent: '#ea580c', accentDark: '#c2410c', accentSoft: '#fff7ed', city: 'Lavras e região', address: 'Atendimento em domicílio', hours: 'Seg a sáb, 7h às 19h · Orçamento online 24h'
     },
     hero: {
         icon: 'tool', eyebrow: 'Atendemos {cidade}',
@@ -88,7 +88,7 @@ window.DEMO = {
             ['Orçamento rápido', 'Claro! No orçamento instantâneo você escolhe o serviço e vê o valor na hora.', 'tool'],
             ['É urgente', 'Entendido! Temos atendimento no mesmo dia (com acréscimo de 25%). Escolha o primeiro horário livre na agenda.', 'booking'],
             ['Vazamento', 'Vazamentos são prioridade. Enquanto isso, feche o registro geral. A visita de hidráulica sai a partir de R$ 120. Quer agendar?', 'booking'],
-            ['Atendem minha região?', 'Atendemos Belo Horizonte e região metropolitana. Para confirmar seu bairro, posso pedir para a equipe te chamar.', 'lead']
+            ['Atendem minha região?', 'Atendemos Lavras e cidades vizinhas, como Ijaci, Ribeirão Vermelho e Perdões. Para confirmar seu endereço, posso pedir para a equipe te chamar.', 'lead']
         ],
         keywords: [
             [['vazament', 'agua', 'cano', 'entup', 'descarga'], 'Hidráulica a partir de R$ 120. Se for vazamento, feche o registro geral até o técnico chegar.', 'booking'],
@@ -110,11 +110,11 @@ window.DEMO = {
         ],
         kpiBase: { orc: 96, visitas: 63, auto: 274, pipeline: 31750 },
         seed: [
-            ['orcamento', 'Helena Vieira', 'Orçamento: Elétrica · 4 pontos · URGENTE', '(31) 9••••-6615', 463, 6],
+            ['orcamento', 'Helena Vieira', 'Orçamento: Elétrica · 4 pontos · URGENTE', '(35) 9••••-6615', 463, 6],
             ['agenda', 'Rodrigo Freitas', 'Reparo hidráulico', 'amanhã, 09:00', 300, 40],
-            ['orcamento', 'Condomínio Vale Verde', 'Orçamento: Pintura · 80 m²', '(31) 9••••-1200', 1440, 115],
+            ['orcamento', 'Condomínio Vale Verde', 'Orçamento: Pintura · 80 m²', '(35) 9••••-1200', 1440, 115],
             ['agenda', 'Diego Martins', 'Montagem de móveis', 'sáb, 10:30', 240, 200],
-            ['lead', 'Tatiane Souza', 'Atendem em Nova Lima?', '(31) 9••••-8890 · via assistente', 300, 330]
+            ['lead', 'Tatiane Souza', 'Atendem em Ijaci?', '(35) 9••••-8890 · via assistente', 300, 330]
         ],
         roi: { contacts: 150, conversion: 40, ticket: 350, ticketLabel: 'Ticket médio por serviço', ticketMin: 50, ticketMax: 5000, ticketStep: 10, minutesPerContact: 10 },
         features: [

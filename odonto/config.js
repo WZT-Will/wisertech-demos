@@ -4,7 +4,7 @@ window.DEMO = {
     niche: 'Odontologia',
     brand: {
         name: 'OdontoVita', initials: 'OV', tagline: 'Clínica odontológica',
-        accent: '#0e7490', accentDark: '#155e75', accentSoft: '#ecfeff', city: 'Belo Horizonte – MG', address: 'Av. Exemplo, 1550 – loja 3', hours: 'Seg a sex, 8h às 20h · Sáb, 8h às 13h'
+        accent: '#0e7490', accentDark: '#155e75', accentSoft: '#ecfeff', city: 'Lavras – MG', address: 'Av. Exemplo, 1550 – loja 3', hours: 'Seg a sex, 8h às 20h · Sáb, 8h às 13h'
     },
     hero: {
         icon: 'tooth', eyebrow: 'Odontologia completa em {cidade}',
@@ -109,10 +109,10 @@ window.DEMO = {
         kpiBase: { agendas: 118, orc: 41, faltas: 26, pipeline: 98400 },
         seed: [
             ['agenda', 'Larissa Barbosa', 'Urgência / dor', 'hoje, 15:00', 650, 9],
-            ['orcamento', 'Antônio Carvalho', 'Orçamento: Implante + coroa × 2', '(31) 9••••-5562', 6800, 55],
+            ['orcamento', 'Antônio Carvalho', 'Orçamento: Implante + coroa × 2', '(35) 9••••-5562', 6800, 55],
             ['agenda', 'Gustavo Torres', 'Manutenção de aparelho', 'amanhã, 18:00', 150, 120],
-            ['orcamento', 'Marina Alves', 'Orçamento: Clareamento, Limpeza', '(31) 9••••-0210', 1070, 230],
-            ['lead', 'Sérgio Pinto', 'Aceita convênio da empresa?', '(31) 9••••-7744 · via assistente', 1500, 400]
+            ['orcamento', 'Marina Alves', 'Orçamento: Clareamento, Limpeza', '(35) 9••••-0210', 1070, 230],
+            ['lead', 'Sérgio Pinto', 'Aceita convênio da empresa?', '(35) 9••••-7744 · via assistente', 1500, 400]
         ],
         roi: { contacts: 200, conversion: 30, ticket: 1200, ticketLabel: 'Ticket médio por tratamento', ticketMin: 100, ticketMax: 10000, ticketStep: 50, minutesPerContact: 7 },
         features: [
