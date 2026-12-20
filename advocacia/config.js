@@ -12,7 +12,7 @@ window.DEMO = {
         subtitle: 'Responda algumas perguntas e receba na hora uma orientação inicial, a área do Direito envolvida e os documentos que você vai precisar. Depois, agende com o advogado certo.',
         cta: 'Fazer triagem do meu caso', ctaTarget: '#ferramenta', secondaryTarget: '#agendar', secondary: 'Agendar consulta'
     },
-    stats: [['+1.200', 'casos acompanhados'], ['18 anos', 'de atuação'], ['24h', 'triagem online']],
+    stats: [['6 áreas', 'de atuação'], ['Vídeo ou presencial', 'para a consulta'], ['24h', 'triagem online']],
     heroCard: {
         title: 'Acompanhamento do processo', subtitle: 'O cliente recebe cada movimentação no WhatsApp',
         rows: [['bell', 'Audiência designada', '15/01 · 14h'], ['file', 'Petição inicial protocolada', 'ontem'], ['check', 'Documentos conferidos', '10/12'], ['chat', 'Resumo do andamento enviado', 'hoje']]
@@ -44,9 +44,9 @@ window.DEMO = {
         compute: function (v) {
             var A = {
                 trab: ['Direito do Trabalho', 'Você tem até 2 anos após sair da empresa para entrar com a ação, cobrando os últimos 5 anos.', ['Carteira de trabalho', 'Termo de rescisão (TRCT)', 'Holerites', 'Extrato do FGTS'], 730],
-                prev: ['Direito Previdenciário', 'Negativas do INSS podem ser revistas em recurso ou na Justiça. Muitas vezes o benefício sai com valores atrasados.', ['Carta de indeferimento', 'CNIS (extrato do INSS)', 'Laudos médicos', 'Documentos pessoais'], 9999],
+                prev: ['Direito Previdenciário', 'Negativas do INSS podem ser revistas em recurso ou na Justiça. Cada caso depende das provas e da análise do advogado.', ['Carta de indeferimento', 'CNIS (extrato do INSS)', 'Laudos médicos', 'Documentos pessoais'], 9999],
                 fam: ['Direito de Família', 'Acordos podem ser feitos de forma rápida, inclusive em cartório quando não há filhos menores.', ['Certidão de casamento/nascimento', 'Comprovantes de renda', 'Lista de bens', 'Documentos pessoais'], 9999],
-                cons: ['Direito do Consumidor', 'Cobranças indevidas podem gerar devolução em dobro e indenização por dano moral.', ['Notas fiscais e contratos', 'Protocolos de atendimento', 'Prints e e-mails', 'Comprovantes de pagamento'], 1825],
+                cons: ['Direito do Consumidor', 'Cobranças indevidas podem ser contestadas. A análise dos documentos indica o caminho.', ['Notas fiscais e contratos', 'Protocolos de atendimento', 'Prints e e-mails', 'Comprovantes de pagamento'], 1825],
                 imob: ['Direito Imobiliário', 'Contratos de compra, aluguel e distrato têm regras próprias; a análise do contrato é o primeiro passo.', ['Contrato de compra ou locação', 'Matrícula do imóvel', 'Comprovantes de pagamento', 'Notificações recebidas'], 9999]
             }[v.area];
             var dias = Number(v.quando);
@@ -70,21 +70,15 @@ window.DEMO = {
     },
     booking: {
         nav: 'Consulta', title: 'Agende sua consulta', subtitle: 'Presencial no escritório ou por vídeo. Você recebe a confirmação e a lista de documentos no WhatsApp.',
-        serviceLabel: 'Tipo de consulta', priceLabel: 'Valor',
-        services: [['Consulta inicial por vídeo', '40 min', 'R$ 200 (abatido se fechar)', 4500], ['Consulta presencial', '1 h', 'R$ 300 (abatido se fechar)', 5500], ['Análise de contrato', '30 min', 'R$ 250', 1800], ['Retorno de cliente', '30 min', 'Incluso', 0]],
+        serviceLabel: 'Tipo de consulta', priceLabel: 'Honorários',
+        services: [['Consulta inicial por vídeo', '40 min', 'Informados no agendamento', 4500], ['Consulta presencial', '1 h', 'Informados no agendamento', 5500], ['Análise de contrato', '30 min', 'Informados no agendamento', 1800], ['Retorno de cliente', '30 min', 'Combinados em contrato', 0]],
         slots: ['09:00', '10:00', '11:00', '14:00', '15:00', '16:00', '17:00'],
         confirmLabel: 'Confirmar consulta',
         reply: 'Olá, {nome}! Sua consulta ({servico}) está confirmada para {quando}.\n\nLeve, se tiver: documentos pessoais e tudo o que se relaciona ao caso (contratos, prints, cartas).\n\nResponda 1 para confirmar ou 2 para remarcar.'
     },
-    testimonialsTitle: 'Clientes que se sentiram acompanhados',
-    testimonials: [
-        ['A triagem online já me disse quais documentos levar. Na consulta, o advogado foi direto ao ponto.', 'Sandra R.', 'Ação trabalhista'],
-        ['Recebia cada novidade do processo no WhatsApp, sem precisar ligar para perguntar.', 'Paulo G.', 'Revisão de aposentadoria'],
-        ['Fui atendida no domingo à noite pelo assistente e na segunda cedo já tinha horário marcado.', 'Letícia M.', 'Divórcio consensual']
-    ],
     faq: [
         ['A triagem online tem custo?', 'Não. A triagem é gratuita e confidencial. Ela organiza as informações para a consulta ser mais rápida e objetiva.'],
-        ['Como são cobrados os honorários?', 'Depende da área. Em causas trabalhistas e previdenciárias trabalhamos com percentual sobre o êxito; nas demais, com valor combinado em contrato.'],
+        ['Como são cobrados os honorários?', 'São combinados em contrato depois da consulta, de acordo com o caso e a tabela da OAB.'],
         ['Atendem por vídeo?', 'Sim. Atendemos clientes de todo o Brasil por vídeo, com assinatura digital de contrato e procuração.'],
         ['Como acompanho meu processo?', 'Você recebe no WhatsApp um resumo em linguagem simples a cada movimentação importante.']
     ],
@@ -93,16 +87,16 @@ window.DEMO = {
         greeting: 'Olá! Sou o assistente virtual do escritório {empresa}. Posso tirar dúvidas, fazer a triagem do seu caso ou marcar uma consulta. Tudo é confidencial. Como posso ajudar?',
         quick: [
             ['Fui demitido(a)', 'Sinto muito. Em casos de demissão é comum haver verbas a receber: aviso prévio, férias, 13º, multa do FGTS e horas extras. O prazo é de 2 anos após a saída. A triagem rápida indica o que você pode ter direito.', 'tool'],
-            ['O INSS negou meu benefício', 'Isso é mais comum do que parece, e muitas negativas são revertidas. Quer agendar uma consulta com nosso advogado previdenciarista?', 'booking'],
-            ['Quanto custa uma consulta?', 'A consulta inicial custa R$ 200 por vídeo ou R$ 300 presencial, e o valor é abatido se você fechar contrato. Quer marcar?', 'booking'],
+            ['O INSS negou meu benefício', 'Isso é mais comum do que parece, e a negativa pode ser revista por recurso ou na Justiça. Quer agendar uma consulta com nosso advogado previdenciarista?', 'booking'],
+            ['Quanto custa uma consulta?', 'Os honorários dependem do caso e são informados pela equipe no agendamento, de acordo com a tabela da OAB. Quer marcar uma consulta?', 'booking'],
             ['Acompanhar meu processo', 'Para sua segurança, o andamento é enviado apenas no WhatsApp cadastrado. Posso pedir para a equipe te mandar um resumo atualizado.', 'lead']
         ],
         keywords: [
             [['demiss', 'rescis', 'fgts', 'hora extra', 'trabalh', 'patrao', 'carteira'], 'Questões trabalhistas: o prazo é de 2 anos após sair da empresa. A triagem indica seus possíveis direitos em 1 minuto.', 'tool'],
             [['inss', 'aposent', 'beneficio', 'loas', 'auxilio'], 'Cuidamos de aposentadorias, revisões e benefícios negados. Quer marcar uma consulta?', 'booking'],
             [['divorc', 'pensao', 'guarda', 'inventario', 'heranca'], 'Atuamos em Família e Sucessões, sempre buscando acordo primeiro. Quer agendar uma conversa reservada?', 'booking'],
-            [['cobranca', 'negativ', 'serasa', 'banco', 'voo', 'plano de saude'], 'Cobrança indevida pode gerar devolução em dobro e indenização. Faça a triagem para entender seu caso.', 'tool'],
-            [['honorario', 'preco', 'valor', 'custa'], 'A consulta inicial é R$ 200 (vídeo) ou R$ 300 (presencial), abatidos se fechar. Honorários dependem do caso.', 'booking']
+            [['cobranca', 'negativ', 'serasa', 'banco', 'voo', 'plano de saude'], 'Cobrança indevida pode ser contestada. Faça a triagem para entender seu caso.', 'tool'],
+            [['honorario', 'preco', 'valor', 'custa'], 'Os honorários dependem do caso e são informados pela equipe no agendamento.', 'booking']
         ],
         handoff: 'Um advogado da equipe vai te chamar no WhatsApp, com total sigilo.'
     },

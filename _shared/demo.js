@@ -160,8 +160,8 @@
     if (hasTool) { html += '<section class="block' + (hasCatalog ? '' : ' alt') + '" id="ferramenta"><div class="wrap" id="tool-root"></div></section>'; }
     if (hasBooking) { html += '<section class="block' + (hasTool && !hasCatalog ? '' : ' alt') + '" id="agendar"><div class="wrap" id="booking-root"></div></section>'; }
 
-    // Depoimentos
-    html += '<section class="block"><div class="wrap"><div class="sec-head"><span class="eyebrow">Depoimentos</span><h2>' + esc(C.testimonialsTitle || 'Quem é atendido, recomenda') + '</h2><p>Depoimentos ilustrativos para a demonstração.</p></div>' +
+    // Depoimentos (opcional: algumas profissões não podem usar)
+    if (C.testimonials && C.testimonials.length) html += '<section class="block"><div class="wrap"><div class="sec-head"><span class="eyebrow">Depoimentos</span><h2>' + esc(C.testimonialsTitle || 'Quem é atendido, recomenda') + '</h2><p>Depoimentos ilustrativos para a demonstração.</p></div>' +
         '<div class="grid g3">' + C.testimonials.map(function (t) {
             return '<blockquote class="card quote"><div class="stars" aria-label="5 estrelas">★★★★★</div>“' + esc(t[0]) + '”<footer><b>' + esc(t[1]) + '</b>' + esc(t[2]) + '</footer></blockquote>';
         }).join('') + '</div></div></section>';
