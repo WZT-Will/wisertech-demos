@@ -372,7 +372,7 @@
         }
         return '<form class="pp-lead" id="pp-lead" novalidate>' +
             '<b>Quer conversar sobre esta proposta?</b><span>Deixe seu WhatsApp e a WiserTech entra em contato com você.</span>' +
-            '<input id="pp-wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="(31) 99999-9999" maxlength="16" aria-label="Seu WhatsApp">' +
+            '<input id="pp-wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="(35) 99999-9999" maxlength="16" aria-label="Seu WhatsApp">' +
             '<label class="pp-consent"><input type="checkbox" id="pp-ok"> Autorizo a WiserTech a guardar esta proposta e meu contato para falar comigo sobre ela. Posso pedir a exclusão a qualquer momento.</label>' +
             '<button type="submit" class="pp-cta">Enviar proposta à WiserTech</button><small class="pp-err" id="pp-err" hidden></small></form>';
     }

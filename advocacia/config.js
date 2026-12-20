@@ -4,7 +4,7 @@ window.DEMO = {
     niche: 'Advocacia',
     brand: {
         name: 'Moraes & Teixeira', initials: 'MT', tagline: 'Advogados associados',
-        accent: '#7c2d12', accentDark: '#5a1f0b', accentSoft: '#fbf4ef', city: 'Belo Horizonte – MG', address: 'Rua Exemplo, 250 – 12º andar', hours: 'Seg a sex, 9h às 18h · Triagem online 24h'
+        accent: '#7c2d12', accentDark: '#5a1f0b', accentSoft: '#fbf4ef', city: 'Lavras – MG', address: 'Rua Exemplo, 250 – 12º andar', hours: 'Seg a sex, 9h às 18h · Triagem online 24h'
     },
     hero: {
         icon: 'scale', eyebrow: 'Direito Trabalhista, Previdenciário, Família e Consumidor',
@@ -116,11 +116,11 @@ window.DEMO = {
         ],
         kpiBase: { triagens: 64, consultas: 27, auto: 418, pipeline: 152000 },
         seed: [
-            ['lead', 'José Aparecido', 'Triagem: Direito do Trabalho · prioridade alta', '(31) 9••••-4410', 6000, 22],
+            ['lead', 'José Aparecido', 'Triagem: Direito do Trabalho · prioridade alta', '(35) 9••••-4410', 6000, 22],
             ['agenda', 'Cláudia Mendes', 'Consulta inicial por vídeo', 'amanhã, 10:00', 4500, 70],
-            ['lead', 'Roberto Lima', 'Triagem: Direito Previdenciário · prioridade média', '(31) 9••••-7781', 9000, 180],
+            ['lead', 'Roberto Lima', 'Triagem: Direito Previdenciário · prioridade média', '(35) 9••••-7781', 9000, 180],
             ['agenda', 'Fernanda Rocha', 'Consulta presencial', 'qua, 15:00', 5500, 260],
-            ['lead', 'Anderson Silva', 'Cobrança indevida no cartão', '(31) 9••••-0032 · via assistente', 3000, 610]
+            ['lead', 'Anderson Silva', 'Cobrança indevida no cartão', '(35) 9••••-0032 · via assistente', 3000, 610]
         ],
         roi: { contacts: 120, conversion: 20, ticket: 5000, ticketLabel: 'Honorário médio por caso fechado', ticketMin: 500, ticketMax: 30000, ticketStep: 250, minutesPerContact: 15 },
         features: [

@@ -4,7 +4,7 @@ window.DEMO = {
     niche: 'Contabilidade',
     brand: {
         name: 'Vértice Contabilidade', initials: 'VC', tagline: 'Contabilidade digital para pequenas empresas',
-        accent: '#1d4ed8', city: 'Belo Horizonte – MG', address: 'Av. Exemplo, 1000 – sala 804', hours: 'Seg a sex, 8h às 18h · Assistente 24h'
+        accent: '#1d4ed8', city: 'Lavras – MG', address: 'Av. Exemplo, 1000 – sala 804', hours: 'Seg a sex, 8h às 18h · Assistente 24h'
     },
     hero: {
         icon: 'calc', eyebrow: 'Atendemos MEI, Simples e Lucro Presumido em {cidade}',
@@ -122,10 +122,10 @@ window.DEMO = {
         kpiBase: { leads: 46, reunioes: 19, auto: 312, pipeline: 84600 },
         seed: [
             ['agenda', 'Carlos Henrique', 'Reduzir impostos', 'amanhã, 10:30', 4200, 38],
-            ['orcamento', 'Patrícia Lemos', 'Simulação: Simples Nacional · fat. R$ 42.000/mês', '(31) 9••••-2210', 5400, 95],
-            ['lead', 'Studio Arq Design', 'Quer trocar de contador', '(31) 9••••-8841 · via assistente', 3500, 160],
+            ['orcamento', 'Patrícia Lemos', 'Simulação: Simples Nacional · fat. R$ 42.000/mês', '(35) 9••••-2210', 5400, 95],
+            ['lead', 'Studio Arq Design', 'Quer trocar de contador', '(35) 9••••-8841 · via assistente', 3500, 160],
             ['agenda', 'Marcos Vinícius', 'Abrir minha empresa', 'qui, 14:00', 590, 300],
-            ['lead', 'Bruna Teixeira', 'Sair do MEI, faturando 9 mil/mês', '(31) 9••••-1045 · via assistente', 2800, 520]
+            ['lead', 'Bruna Teixeira', 'Sair do MEI, faturando 9 mil/mês', '(35) 9••••-1045 · via assistente', 2800, 520]
         ],
         roi: { contacts: 80, conversion: 25, ticket: 3600, ticketLabel: 'Valor de um novo cliente no 1º ano (mensalidades + abertura)', ticketMin: 500, ticketMax: 20000, ticketStep: 100, minutesPerContact: 12 },
         features: [

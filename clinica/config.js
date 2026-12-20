@@ -4,7 +4,7 @@ window.DEMO = {
     niche: 'Clínicas de estética e saúde',
     brand: {
         name: 'Lumière Estética & Saúde', initials: 'L', tagline: 'Estética avançada e bem-estar',
-        accent: '#be185d', accentDark: '#9d174d', accentSoft: '#fdf2f8', city: 'Belo Horizonte – MG', address: 'Rua Exemplo, 480 – Savassi', hours: 'Seg a sáb, 8h às 20h · Agenda online 24h'
+        accent: '#be185d', accentDark: '#9d174d', accentSoft: '#fdf2f8', city: 'Lavras – MG', address: 'Rua Exemplo, 480 – Centro', hours: 'Seg a sáb, 8h às 20h · Agenda online 24h'
     },
     hero: {
         icon: 'spark', eyebrow: 'Clínica de estética e saúde em {cidade}',
@@ -101,7 +101,7 @@ window.DEMO = {
             [['laser', 'depila', 'pelo'], 'Depilação a laser a partir de R$ 89/sessão, com tecnologia indolor. Pacotes de 8 sessões têm desconto.', 'booking'],
             [['limpeza', 'cravo', 'espinha', 'acne'], 'A limpeza de pele profunda custa R$ 180 (R$ 149 na primeira). Quer agendar?', 'booking'],
             [['preco', 'valor', 'quanto'], 'Os valores variam por procedimento. A avaliação online mostra o investimento do protocolo ideal para você.', 'tool'],
-            [['horario', 'aberto', 'sabado', 'endereco', 'onde'], 'Atendemos de segunda a sábado, das 8h às 20h, na Savassi. A agenda online funciona 24h.', 'booking'],
+            [['horario', 'aberto', 'sabado', 'endereco', 'onde'], 'Atendemos de segunda a sábado, das 8h às 20h, no Centro de Lavras. A agenda online funciona 24h.', 'booking'],
             [['pagamento', 'parcel', 'cartao', 'pix'], 'Pix, débito ou crédito em até 10x sem juros.', null]
         ],
         handoff: 'Nossa recepção vai te chamar no WhatsApp em instantes.'
@@ -117,10 +117,10 @@ window.DEMO = {
         kpiBase: { agendas: 142, aval: 58, faltas: 31, receita: 46380 },
         seed: [
             ['agenda', 'Camila Duarte', 'Limpeza de pele', 'amanhã, 09:00', 180, 12],
-            ['orcamento', 'Renata Faria', 'Avaliação: Bioestimulador de colágeno + radiofrequência', '(31) 9••••-3321', 5400, 48],
+            ['orcamento', 'Renata Faria', 'Avaliação: Bioestimulador de colágeno + radiofrequência', '(35) 9••••-3321', 5400, 48],
             ['agenda', 'Patrícia Oliveira', 'Drenagem linfática', 'sex, 14:00', 150, 95],
             ['agenda', 'Luana Costa', 'Toxina botulínica', 'sáb, 10:30', 990, 210],
-            ['lead', 'Beatriz Nunes', 'Pacote de laser para axila e virilha', '(31) 9••••-9087 · via assistente', 712, 340]
+            ['lead', 'Beatriz Nunes', 'Pacote de laser para axila e virilha', '(35) 9••••-9087 · via assistente', 712, 340]
         ],
         roi: { contacts: 300, conversion: 35, ticket: 450, ticketLabel: 'Ticket médio por paciente', ticketMin: 80, ticketMax: 3000, ticketStep: 10, minutesPerContact: 5 },
         features: [
